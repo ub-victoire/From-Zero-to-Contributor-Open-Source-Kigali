@@ -69,7 +69,7 @@ function Inline({ text }: { text: string }) {
 }
 
 // Links from handbook sections back to related presentation slides (slide numbers).
-const slideLinks: [RegExp, number][] = [[/git and github/i, 5], [/branch/i, 6], [/commit/i, 8], [/first contribution|pull request|fork/i, 6], [/why contribute/i, 10]];
+const slideLinks: [RegExp, number][] = [[/reconnecting an existing local clone/i, 9], [/git and github/i, 5], [/branch/i, 6], [/commit/i, 8], [/first contribution|pull request|fork/i, 6], [/why contribute/i, 10]];
 
 export default function Handbook() {
   const [q, setQ] = useState('');

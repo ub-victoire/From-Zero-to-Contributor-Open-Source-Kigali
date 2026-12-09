@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, HelpCircle, LayoutGrid, Maximize, Minimize, PanelLeft, Printer, StickyNote, Terminal } from 'lucide-react';
+import { BookOpen, ChevronLeft, ChevronRight, ExternalLink, HelpCircle, LayoutGrid, Maximize, Minimize, PanelLeft, Printer, Terminal } from 'lucide-react';
 import { slides } from '../slides/slides';
 import { commandGroups } from '../data/commands';
 import { resources } from '../data/resources';
@@ -26,7 +26,6 @@ function IconBtn({ label, onClick, children, active }: { label: string; onClick:
 export default function PresentationShell() {
   const [i, setI] = useState(readSlide);
   const [overview, setOverview] = useState(false);
-  const [notes, setNotes] = useState(false);
   const [nav, setNav] = useState(false);
   const [dlg, setDlg] = useState<null | 'help' | 'cmds' | 'links'>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -50,7 +49,7 @@ export default function PresentationShell() {
       const map: Record<string, () => void> = {
         ArrowRight: next, PageDown: next, ArrowLeft: prev, PageUp: prev,
         Home: () => setI(0), End: () => setI(total - 1),
-        f: toggle, o: () => setOverview((v) => !v), n: () => setNotes((v) => !v), s: () => setNav((v) => !v),
+        f: toggle, o: () => setOverview((v) => !v), s: () => setNav((v) => !v),
         c: () => setDlg('cmds'), '?': () => setDlg('help'),
       };
       if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); (e.shiftKey ? prev : next)(); return; }
@@ -92,11 +91,6 @@ export default function PresentationShell() {
           )}
         </main>
       </div>
-      {notes && (
-        <section aria-label="Speaker notes" className="max-h-[30dvh] overflow-y-auto border-t border-deep bg-deep p-4 text-lg">
-          <h2 className="mb-1 text-sm font-bold uppercase tracking-widest text-amber">Speaker notes</h2>{s.notes}
-        </section>
-      )}
       <div className={`transition-opacity duration-300 ${hidden ? 'pointer-events-none opacity-0' : 'opacity-100'}`}>
         <div className="flex" role="group" aria-label="Slide progress">
           {slides.map((x, n) => (
@@ -114,7 +108,6 @@ export default function PresentationShell() {
           <div className="flex flex-wrap items-center">
             <IconBtn label="Slide navigator (S)" onClick={() => setNav((v) => !v)} active={nav}><PanelLeft /></IconBtn>
             <IconBtn label="Overview grid (O)" onClick={() => setOverview((v) => !v)} active={overview}><LayoutGrid /></IconBtn>
-            <IconBtn label="Speaker notes (N)" onClick={() => setNotes((v) => !v)} active={notes}><StickyNote /></IconBtn>
             <IconBtn label="Command reference (C)" onClick={() => setDlg('cmds')}><Terminal /></IconBtn>
             <IconBtn label="GitHub resources" onClick={() => setDlg('links')}><ExternalLink /></IconBtn>
             <IconBtn label="Open handbook" onClick={() => { location.href = '?view=handbook'; }}><BookOpen /></IconBtn>
@@ -127,7 +120,7 @@ export default function PresentationShell() {
       {dlg === 'help' && (
         <Dialog title="Controls" onClose={() => setDlg(null)}>
           <ul className="space-y-2">
-            {[['Right / Space / Page Down', 'Next slide'], ['Left / Shift+Space / Page Up', 'Previous slide'], ['Home / End', 'First / last slide'], ['F', 'Fullscreen'], ['O', 'Overview grid'], ['N', 'Speaker notes'], ['S', 'Slide navigator'], ['C', 'Command reference'], ['?', 'This help'], ['Swipe left/right', 'Touch navigation']].map(([a, b]) => (
+            {[['Right / Space / Page Down', 'Next slide'], ['Left / Shift+Space / Page Up', 'Previous slide'], ['Home / End', 'First / last slide'], ['F', 'Fullscreen'], ['O', 'Overview grid'], ['S', 'Slide navigator'], ['C', 'Command reference'], ['?', 'This help'], ['Swipe left/right', 'Touch navigation']].map(([a, b]) => (
               <li key={a} className="flex justify-between gap-4 border-b border-line py-1"><kbd className="font-mono text-sm">{a}</kbd><span>{b}</span></li>
             ))}
           </ul>

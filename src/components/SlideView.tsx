@@ -55,10 +55,20 @@ export default function SlideView({ s, n, total }: { s: SlideData; n: number; to
             ))}
           </div>
         )}
+        {s.photos && s.layout === 'gallery' && (
+          <div className="photo-wall" aria-label="Open Source Kigali community photographs">
+            {s.photos.map((photo) => (
+              <figure key={photo.src} className="photo-wall__tile">
+                <img src={photo.src} alt={photo.alt} />
+                <figcaption><span>{photo.caption}</span></figcaption>
+              </figure>
+            ))}
+          </div>
+        )}
         {s.foot && <p className="mt-auto pt-8 font-display text-[40px] font-bold text-amber">{s.foot}</p>}
       </div>
       {s.image && (
-        <img src="/assets/portrait.jpg" alt="Ub-Victor, speaker, standing in front of an Unlocking Freelance banner" className="absolute right-[120px] top-[120px] h-[780px] w-[585px] rounded-2xl border-4 border-osk object-cover object-top" />
+        <img src="/assets/community-gallery/speaker-portrait.jpg" alt="Portrait of Ub-Victor, the presentation speaker" className="absolute right-[120px] top-[120px] h-[780px] w-[585px] rounded-2xl border-4 border-osk object-cover object-top" />
       )}
       {s.question && <span className="absolute right-[120px] top-[80px] rounded-full bg-amber px-6 py-2 font-display text-[24px] font-bold text-ink">ASK THE ROOM</span>}
       <div className={`absolute bottom-[40px] left-[120px] right-[120px] flex justify-between text-[22px] ${sub}`}>
