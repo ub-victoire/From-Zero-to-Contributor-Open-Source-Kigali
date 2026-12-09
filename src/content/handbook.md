@@ -718,6 +718,80 @@ A **fork** is your GitHub-hosted copy of another person's repository. Forking is
 6. Ask to be assigned if the project requires it.
 7. Understand how to run the project and its tests.
 
+### Reconnecting an existing local clone without cloning again
+
+If you already cloned the original repository, you can keep using that local folder. Fork the repository to your GitHub account first, then change the existing `origin` remote to point to your fork. Your local files, branches, and commit history are not deleted or downloaded again.
+
+Check your working tree before changing remotes:
+
+```bash
+git status
+```
+
+Set `origin` to your fork. Use your GitHub username and the repository name:
+
+```bash
+git remote set-url origin git@github.com:YOUR-USERNAME/REPOSITORY.git
+```
+
+Add the original repository as `upstream`:
+
+```bash
+git remote add upstream https://github.com/ORIGINAL-OWNER/REPOSITORY.git
+```
+
+If `upstream` is already configured, update its URL instead of adding a duplicate:
+
+```bash
+git remote set-url upstream https://github.com/ORIGINAL-OWNER/REPOSITORY.git
+```
+
+Verify both remotes:
+
+```bash
+git remote -v
+```
+
+The output should show your fork for `origin` and the source project for `upstream`:
+
+```text
+origin    git@github.com:YOUR-USERNAME/REPOSITORY.git (fetch)
+origin    git@github.com:YOUR-USERNAME/REPOSITORY.git (push)
+upstream  https://github.com/ORIGINAL-OWNER/REPOSITORY.git (fetch)
+upstream  https://github.com/ORIGINAL-OWNER/REPOSITORY.git (push)
+```
+
+For example, to connect an existing local copy of `junit-automation-journey` to the `ub-victor` fork:
+
+```bash
+git remote set-url origin git@github.com:ub-victor/junit-automation-journey.git
+git remote add upstream https://github.com/ub-victoire/junit-automation-journey.git
+git remote -v
+```
+
+Create a working branch and push it to your fork. Replace the branch name with one that describes your change:
+
+```bash
+git switch -c docs/my-change
+git status
+git add <file>
+git commit -m "docs: describe the change"
+git push -u origin docs/my-change
+```
+
+Stage only the files you intend to include. `git add .` stages every change under the current directory, so inspect `git status` before using it.
+
+To update your local `main` with changes from the original project:
+
+```bash
+git switch main
+git fetch upstream
+git merge --ff-only upstream/main
+git push origin main
+```
+
+`--ff-only` updates `main` only when it can move forward without creating a merge commit. If Git refuses, stop and inspect your branch history rather than forcing the merge. If the project uses a different default branch, substitute that branch name for `main`.
+
 ### Standard fork workflow
 
 #### 1. Fork on GitHub
